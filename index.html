@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ColorFit - Outfit Matcher</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>👕 ColorFit</h1>
+<p>Select clothing type and color</p>
+
+<select id="type">
+  <option value="shirt">Shirt</option>
+  <option value="pant">Pant</option>
+</select>
+
+<select id="color">
+  <option value="black">Black</option>
+  <option value="white">White</option>
+  <option value="blue">Blue</option>
+  <option value="grey">Grey</option>
+  <option value="red">Red</option>
+</select>
+
+<br>
+<button onclick="suggest()">Get Suggestion</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function suggest() {
+  var color = document.getElementById("color").value;
+  var matches = {
+    black: "White, Grey, Red",
+    white: "Black, Blue, Grey",
+    blue: "White, Grey, Black",
+    grey: "Black, White, Blue",
+    red: "Black, White"
+  };
+  
+  document.getElementById("result").innerHTML =
+    "Best matching colors: " + matches[color];
+}
+</script>
+
+</body>
+</html>
